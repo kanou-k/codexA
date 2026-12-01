@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4e79">
+  <title>水準野帳</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="水準野帳">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="job-btn" class="job-btn" aria-label="現場の設定"></button>
+    <button id="menu-btn" class="icon-btn" aria-label="メニュー">☰</button>
+  </header>
+
+  <main id="main">
+    <div id="notice"></div>
+    <table id="book">
+      <thead>
+        <tr><th class="pt">測点</th><th>後視</th><th>器械高</th><th>前視</th><th>中間</th><th>地盤高</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="summary"></div>
+  </main>
+
+  <footer>
+    <div id="heard" role="status" aria-live="polite"></div>
+    <div class="types" role="group" aria-label="読みの種類">
+      <button data-type="BS">後視</button>
+      <button data-type="FS">前視</button>
+      <button data-type="IS">中間</button>
+    </div>
+    <form id="entry" autocomplete="off">
+      <input id="in-point" aria-label="点名" placeholder="点名">
+      <input id="in-reading" aria-label="読み" inputmode="decimal" placeholder="読み 1.234">
+      <button type="submit" class="btn primary">記録</button>
+    </form>
+    <div class="actions">
+      <button id="undo-btn" class="btn ghost">↩ 取り消し</button>
+      <button id="mic-btn" class="mic" aria-pressed="false"><span class="mic-icon">🎤</span><span id="mic-label">音声入力を始める</span></button>
+    </div>
+  </footer>
+
+  <dialog id="dialog">
+    <form id="dialog-form">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" id="dialog-delete">削除</button>
+        <span class="grow"></span>
+        <button type="button" class="btn ghost" id="dialog-cancel">閉じる</button>
+        <button type="submit" class="btn primary" id="dialog-submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
